@@ -1,0 +1,58 @@
+# Recipes: how each known predictor is typed and coded. Run from the package
+# root: Rscript data-raw/nr_recipes.R
+r <- function(Predictor, Type, Unit, Transform = "none", Winsorise = FALSE,
+              Default_Position = NA_character_, Description) {
+  tibble::tibble(Predictor = Predictor, Type = Type, Unit = Unit, Transform = Transform,
+                 Winsorise = Winsorise, Default_Position = Default_Position,
+                 Description = Description)
+}
+nr_recipes <- rbind(
+  r("age", "numeric", "years", Winsorise = TRUE, Description = "Age in years."),
+  r("female", "binary", "category", Description = "1 female, 0 male; other answers missing."),
+  r("education_1to5", "ordinal", "point on a 1-5 scale",
+    Description = "Highest qualification on the 1-5 scale of the source paper: 1 none, 2 school-leaving (e.g. GCSE), 3 post-school (e.g. A-level or vocational), 4 degree, 5 postgraduate."),
+  r("nonwhite", "binary", "category", Description = "1 ethnic minority, 0 White; other answers missing."),
+  r("employed", "binary", "category", Description = "1 in full- or part-time paid work."),
+  r("own_home", "binary", "category", Description = "1 owns the home outright or with a mortgage."),
+  r("lives_alone", "binary", "category", Description = "1 household of one."),
+  r("n_children", "numeric", "children", Winsorise = TRUE, Description = "Number of children in the household."),
+  r("income_missing", "binary", "category", Description = "1 did not give household income."),
+  r("log_duration", "numeric", "log seconds", "log", TRUE, "completion_only",
+    "Log of total interview duration (a completion-only measure)."),
+  r("mobile", "binary", "category", Default_Position = "entry",
+    Description = "1 mobile phone, 0 desktop; tablets and unknown devices missing."),
+  r("fast_for_burden", "binary", "category", Default_Position = "completion_only",
+    Description = "1 fast relative to the burden shown (speeding)."),
+  r("nondiff_flat_share", "numeric", "share", Default_Position = "completion_only",
+    Description = "Share of grid batteries answered flat (straightlining)."),
+  r("away_log", "numeric", "log seconds", "log1p", TRUE, "completion_only",
+    "Log of 1 + seconds away from the survey window."),
+  r("duplicate_flag", "binary", "category", Default_Position = "entry",
+    Description = "1 flagged by Qualtrics as a possible duplicate respondent."),
+  r("days_since_start", "numeric", "days", Winsorise = TRUE, Default_Position = "entry",
+    Description = "Days from the start of fieldwork to the respondent's start."),
+  r("consent_household", "binary", "category", Default_Position = "completion_only",
+    Description = "1 agreed to invite other household members."),
+  r("further_involvement", "binary", "category", Default_Position = "completion_only",
+    Description = "1 wants further involvement in the study (commitment item)."),
+  r("final_comment_any", "binary", "category", Default_Position = "completion_only",
+    Description = "1 gave a substantive answer to the closing comment question."),
+  r("survey_evaluation", "numeric", "rating", Default_Position = "completion_only",
+    Description = "End-of-survey evaluation, higher = more positive (e.g. enjoyed it; reverse a burden rating). Any scale: the weight is per SD. Optional."),
+  r("realised_burden", "numeric", "GfS+ points", Winsorise = TRUE, Default_Position = "completion_only",
+    Description = "Realised burden shown (surveyBurden)."),
+  r("realised_share_loops", "numeric", "share", Default_Position = "completion_only",
+    Description = "Share of realised burden in loop blocks (surveyBurden)."),
+  r("panel", "categorical", "level", Default_Position = "entry",
+    Description = "Panel or sample provider. No literature weight: break-off score only."),
+  r("device", "categorical", "level", Default_Position = "entry",
+    Description = "Device type. Break-off score only."),
+  r("start_hour_band", "hour_band", "level", Default_Position = "entry",
+    Description = "Start hour band (00-05, 06-11, 12-17, 18-23; reference 12-17) from a start date-time column. Break-off score only."),
+  r("weekend", "weekend", "category", Default_Position = "entry",
+    Description = "1 started on a Saturday or Sunday, from a start date-time column. Break-off score only."),
+  r("consent_time", "numeric", "log seconds", "log", TRUE, "entry",
+    "Log seconds on the consent page (before any question). Break-off score only.")
+)
+stopifnot(!anyDuplicated(nr_recipes$Predictor))
+usethis::use_data(nr_recipes, overwrite = TRUE)

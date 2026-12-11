@@ -1,0 +1,37 @@
+append_pred <- function() panel_pred("write")
+
+test_that("nr_append adds the probability to a data frame by ResponseId", {
+  pr <- append_pred()
+  d <- data.frame(response_id = c(pr$table$Response_Id[1:3], "R_not_scored"), x = 1:4)
+  expect_message(out <- nr_append(pr, d), "3 of 4")
+  expect_identical(names(out), c("response_id", "x", "Probability_Of_Not_Responding_Next_Wave",
+                                 "Rank_1_Is_Most_Likely_To_Respond", "Percentile"))
+  expect_equal(out$Probability_Of_Not_Responding_Next_Wave[1:3],
+               pr$table$Probability_Of_Not_Responding_Next_Wave[1:3])
+  expect_true(is.na(out$Probability_Of_Not_Responding_Next_Wave[4]))
+  expect_identical(out$x, 1:4)
+  out2 <- suppressMessages(nr_append(pr, d, columns = "Probability_Of_Not_Responding_Next_Wave"))
+  expect_identical(ncol(out2), 3L)
+  expect_error(nr_append(pr, data.frame(a = 1)), "by")
+  expect_error(nr_append(pr, d, columns = "Nope"), "Nope")
+})
+
+test_that("nr_append on a Qualtrics export writes <name>_with_nonresponse.csv, keeping its header rows", {
+  pr <- append_pred()
+  d <- withr::local_tempdir()
+  f <- file.path(d, "wave1.csv")
+  file.copy(panel_file(), f)
+  out <- suppressMessages(nr_append(pr, f))
+  g <- file.path(d, "wave1_with_nonresponse.csv")
+  expect_true(file.exists(g))
+  raw <- utils::read.csv(g, header = FALSE, colClasses = "character", check.names = FALSE)
+  orig <- utils::read.csv(f, header = FALSE, colClasses = "character", check.names = FALSE)
+  expect_identical(nrow(raw), nrow(orig))
+  expect_identical(unname(unlist(raw[1, seq_len(ncol(orig))])), unname(unlist(orig[1, ])))
+  expect_true("Probability_Of_Not_Responding_Next_Wave" %in% unlist(raw[1, ]))
+  w <- nr_read_qualtrics(g, id = "ID")
+  p <- as.numeric(w$responses$Probability_Of_Not_Responding_Next_Wave)
+  m <- match(pr$table$Response_Id, w$responses$ResponseId)
+  expect_equal(p[m], pr$table$Probability_Of_Not_Responding_Next_Wave, tolerance = 1e-9)
+  expect_error(suppressMessages(nr_append(pr, f)), "overwrite")
+})

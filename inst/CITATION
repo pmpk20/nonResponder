@@ -1,0 +1,7 @@
+bibentry("Manual",
+  title = "nonResponder: Assumed Next-Wave Nonresponse Risks for Panel Surveys",
+  author = person("Peter", "King", comment = c(ORCID = "0000-0001-8550-466X")),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/pmpk20/nonResponder"
+)

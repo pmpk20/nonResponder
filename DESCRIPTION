@@ -1,0 +1,42 @@
+Package: nonResponder
+Title: Assumed Next-Wave Nonresponse Risks for Panel Surveys
+Version: 0.1.1
+Authors@R:
+    person("Peter", "King", , "p.king1@leeds.ac.uk", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0001-8550-466X"))
+Description: Produces assumed next-wave nonresponse risks from a completed
+    wave of a 'Qualtrics' panel survey. Combines literature-informed scores
+    from Frankel and Hillygus (2014) <doi:10.1093/pan/mpt020> and
+    Rossmann and Gummer (2016) <doi:10.1177/0894439315587258> with a
+    within-wave break-off transfer score. Scales risk rankings to an explicit
+    assumed rate, optionally selected from published retention benchmarks.
+    Supports optional realised burden from 'surveyBurden' and evaluation
+    against later outcomes; the risks are not validated predictions.
+License: MIT + file LICENSE
+Language: en-GB
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends:
+    R (>= 4.1)
+Imports:
+    cli,
+    data.table,
+    openxlsx,
+    stats,
+    tibble,
+    utils
+Suggests:
+    knitr,
+    qualtRics,
+    rlang,
+    rmarkdown,
+    surveyBurden (>= 0.2.0),
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+LazyData: true
+URL: https://github.com/pmpk20/nonResponder,
+    https://pmpk20.github.io/nonResponder/
+BugReports: https://github.com/pmpk20/nonResponder/issues
+Config/roxygen2/version: 8.1.0
+VignetteBuilder: knitr

@@ -1,0 +1,14 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^docs$
+^data-raw$
+^LICENSE\.md$
+^README\.md$
+^internal$
+^pkgdown$
+^pkgdown-site$
+^_pkgdown\.yml$
+^CITATION\.cff$
+^CODE_OF_CONDUCT\.md$
+^llms\.txt$
+^\.github$

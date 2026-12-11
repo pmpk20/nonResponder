@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "To cite nonResponder, please use this citation."
+type: software
+title: "nonResponder: Assumed Next-Wave Nonresponse Risks for Panel Surveys"
+version: 0.1.1
+date-released: 2026-12-11
+authors:
+  - family-names: King
+    given-names: Peter
+    orcid: https://orcid.org/0000-0001-8550-466X
+    affiliation: Institute for Transport Studies, University of Leeds
+repository-code: https://github.com/pmpk20/nonResponder
+url: https://pmpk20.github.io/nonResponder/
+license: MIT

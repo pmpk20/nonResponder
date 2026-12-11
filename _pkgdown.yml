@@ -1,0 +1,34 @@
+url: https://pmpk20.github.io/nonResponder/
+destination: pkgdown-site
+template:
+  bootstrap: 5
+articles:
+  - title: Getting started
+    navbar: ~
+    contents:
+      - nonResponder
+reference:
+  - title: Read and status
+    desc: Read survey exports and classify response status.
+    contents: [nr_read_qualtrics, nr_status]
+  - title: Burden
+    desc: Add optional realised respondent burden.
+    contents: [nr_add_burden]
+  - title: Mapping
+    desc: Map survey columns to typed predictors.
+    contents: [nr_map, nr_col]
+  - title: Prediction
+    desc: Combine prior and break-off scores at an assumed rate.
+    contents: [nr_predict, nr_score_prior, nr_score_breakoff, nr_benchmark, nr_rate_model]
+  - title: Output
+    desc: Write or append respondent risk scores.
+    contents: [nr_write, nr_append]
+  - title: Evaluation
+    desc: Assess later outcomes and update predictor weights.
+    contents: [nr_evaluate, nr_update]
+  - title: Data
+    desc: Inspect published weights, benchmarks and predictor recipes.
+    contents: [nr_weights, nr_retention_benchmarks, nr_recipes]
+  - title: Helpers
+    desc: Specify an assumed rate and calibrate scores to it.
+    contents: [nr_rate, nr_calibrate, nonResponder-package]

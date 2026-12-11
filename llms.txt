@@ -1,0 +1,28 @@
+# nonResponder
+
+> R package for assumed next-wave nonresponse risks from a completed Qualtrics
+> survey wave. Combines published literature weights and a within-wave
+> break-off transfer score, scaled to an explicit assumed rate. These are
+> risk rankings, not validated predictions. All processing runs locally.
+
+Use it to plan follow-up fieldwork, map survey predictors, compare assumed
+rate scenarios, and evaluate scores once later-wave outcomes exist. The rate
+is never estimated from the current respondent data.
+
+Main functions: `nr_read_qualtrics()` (read), `nr_status()` (classify),
+`nr_add_burden()` (optional realised burden), `nr_map()` and `nr_col()`
+(map predictors), `nr_benchmark()` (published rate assumption),
+`nr_predict()` (score), `nr_write()` and `nr_append()` (output),
+`nr_evaluate()` (later outcomes), `nr_update()` (update from later outcomes).
+
+## Docs
+
+- [Website and guides](https://pmpk20.github.io/nonResponder/)
+- [Function reference](https://pmpk20.github.io/nonResponder/reference/)
+- [Source code](https://github.com/pmpk20/nonResponder)
+- [Getting started](https://pmpk20.github.io/nonResponder/articles/nonResponder.html)
+
+## Example
+
+See the README for an executed workflow on the shipped simulated panel.
+Use synthetic examples in bug reports and never share real respondent data.
